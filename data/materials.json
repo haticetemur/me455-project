@@ -1,0 +1,11 @@
+{
+  "_comment": "Literature-based property set (see docs/malzeme_verileri.md and docs/kontrol_listesi.md). Temperatures in degC, cp in J/(kg K), k in W/(m K), rho in kg/m3, dH in J/kg. Linear segments are given as [[T1, v1], [T2, v2]]. kind = 'X' (semi-crystalline, Gaussian crystallization peak of width sigma) or 'tanh' (amorphous, smooth step at Tg).",
+  "iPP": {"rho": 830.0, "Tm": 230, "Tw": 40, "Te": 90,
+          "Ttr": 115, "width": 3.4, "kind": "X", "dH": 93000.0,
+          "cps": [[40, 1900], [115, 2300]], "cpl": [[115, 2550], [230, 2800]],
+          "ks":  [[40, 0.22], [115, 0.21]], "kl":  [[115, 0.18], [230, 0.17]]},
+  "PC":  {"rho": 1130.0, "Tm": 300, "Tw": 90, "Te": 130,
+          "Ttr": 147, "width": 3.0, "kind": "tanh", "dH": 0.0,
+          "cps": [[90, 1400], [147, 1550]], "cpl": [[147, 1800], [300, 2000]],
+          "ks":  [[90, 0.21], [147, 0.22]], "kl":  [[147, 0.22], [300, 0.22]]}
+}
