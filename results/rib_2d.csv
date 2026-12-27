@@ -1,4 +1,4 @@
-malzeme,kaburga_kalinligi_mm,oran_b_s,t_eject_s,plakaya_gore_pct,sicak_nokta_x_mm,sicak_nokta_y_mm
+material,rib_thickness_mm,ratio_b_s,t_eject_s,vs_plate_pct,hot_spot_x_mm,hot_spot_y_mm
 iPP,0.0,0.0,8.505,0.0,0.02,0.98
 iPP,1.0,0.5,9.361,10.1,0.02,1.08
 iPP,1.2,0.6,9.794,15.2,0.02,1.08

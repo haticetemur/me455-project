@@ -1,6 +1,6 @@
 """
-Malzeme modelleri (Faz 2, malzeme_verileri.md). SI birimleri, T kelvin.
-Her model için: rho, cp_eff(T), k(T) ve entalpi tablosu h(T).
+Material models (see docs/material_data.md). SI units, T in kelvin.
+For each model: rho, cp_eff(T), k(T) and the enthalpy table h(T).
 """
 import numpy as np
 from math import erf, sqrt
@@ -9,7 +9,7 @@ C2K = 273.15
 _erf = np.vectorize(erf)
 
 def _line(p1, p2):
-    """(T1[°C], v1), (T2[°C], v2) noktalarından geçen v = a + b*T[K] doğrusu."""
+    """Straight line v = a + b*T[K] through (T1[°C], v1) and (T2[°C], v2)."""
     (T1, v1), (T2, v2) = p1, p2
     b = (v2 - v1) / (T2 - T1)
     return lambda T: v1 + b * (T - (T1 + C2K))
@@ -35,24 +35,24 @@ class Material:
         self._ks = lambda T: k_scale * ks(T)
         self._kl = lambda T: k_scale * kl(T)
 
-        # sabit değerler: [T_w, T_melt] aralığında integral ortalama (Faz 2e)
+        # constant values: integral mean over [T_w, T_melt]
         Tg = np.linspace(self.T_w, self.T_melt, 20001)
         L = self.T_melt - self.T_w
         self.cp_bar = np.trapezoid(self._cp_var(Tg), Tg) / L
         self.k_bar  = np.trapezoid(self._k_var(Tg),  Tg) / L
-        self.cp_eq  = self.cp_bar + self.dH / L          # M0' için
+        self.cp_eq  = self.cp_bar + self.dH / L          # for M0'
 
-        # entalpi tablosu h(T), T_ref = 250 K
+        # enthalpy table h(T), T_ref = 250 K
         self.T_tab = np.arange(250.0, self.T_melt + 30.0, 0.01)
         self.h_tab = self._build_h(self.T_tab)
 
-    # --- yardımcılar -------------------------------------------------
+    # --- helpers ----------------------------------------------------
     def X(self, T):
-        """Göreli kristallik (iPP). Eriyikte 0, katıda 1."""
+        """Relative crystallinity (iPP). 0 in the melt, 1 in the solid."""
         return 0.5 * (1 - _erf((T - self.Ttr) / (self.width * sqrt(2))))
 
     def w(self, T):
-        """Eriyik ağırlığı: iPP için 1 - X(T), PC için tanh."""
+        """Melt weight: 1 - X(T) for iPP, tanh step for PC."""
         if self.kind == "X":
             return 1 - self.X(T)
         return 0.5 * (1 + np.tanh((T - self.Ttr) / self.width))
@@ -63,7 +63,7 @@ class Material:
     def _k_var(self, T):
         w = self.w(T); return (1 - w) * self._ks(T) + w * self._kl(T)
 
-    # --- modele göre özellikler ---------------------------------------
+    # --- properties by model -------------------------------------------
     def k(self, T):
         T = np.asarray(T, float)
         return self._k_var(T) if self.model in ("M2", "M3") else np.full_like(T, self.k_bar)
@@ -79,7 +79,7 @@ class Material:
         return cp
 
     def _build_h(self, T):
-        """h(T) = ∫ c_p dT  (+ dH (1 - X) M3'te). Gizli ısı terimi analitik."""
+        """h(T) = ∫ c_p dT  (+ dH (1 - X) in M3). The latent heat term is analytical."""
         if self.model == "M1":  return self.cp_bar * (T - T[0])
         if self.model == "M0p": return self.cp_eq * (T - T[0])
         cp = self._cp_var(T)
@@ -95,4 +95,4 @@ class Material:
         Tg = np.linspace(self.T_w, self.T_melt, 2001)
         if self.model in ("M1", "M0p"):
             return self.k_bar / (self.rho * self.cp_eff(Tg)[0])
-        return np.max(self._k_var(Tg) / (self.rho * self._cp_var(Tg)))  # tepe dışı en büyük alpha
+        return np.max(self._k_var(Tg) / (self.rho * self._cp_var(Tg)))  # largest alpha outside the peak

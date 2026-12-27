@@ -1,0 +1,16 @@
+T2: grid convergence (Fo_d = 0.45 fixed)
+    N  dx [um]   dt [ms]  t_eject [s]  error [s]    order p
+   10    100.0    47.921      6.77166   3.26e-02           
+   20     50.0    11.980      6.79613   8.16e-03       2.00
+   40     25.0     2.995      6.80225   2.04e-03       2.00
+   80     12.5     0.749      6.80378   5.10e-04       2.00
+  160      6.2     0.187      6.80417   1.28e-04       2.00
+  M0 referans: 6.80429 s
+
+T3: time-step independence (N = 50)
+  Fo_d   dt [ms]  t_eject [s]  error [s]
+  0.45     1.917      6.80299   1.31e-03
+  0.25     1.065      6.80366   6.35e-04
+  0.10     0.426      6.80416   1.31e-04
+
+Figure: figures/T2_grid_convergence.png

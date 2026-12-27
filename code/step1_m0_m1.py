@@ -1,6 +1,6 @@
 """
-Faz 4, Adım 1: M0 (analitik) ve M1 (sayısal, sabit özellik) karşılaştırması -> Test T1
-Tüm birimler SI. Sıcaklıklar kelvin.
+Test T1: M0 (analytical) vs M1 (numerical, constant properties)
+All units SI. Temperatures in kelvin.
 """
 import os; os.chdir(os.path.dirname(os.path.abspath(__file__)))  # outputs go to ../results and ../figures
 
@@ -9,7 +9,7 @@ import numpy as np
 C2K = 273.15  # °C -> K
 
 # ---------------------------------------------------------------
-# M0: Analitik çözüm (Incropera Bölüm 5.5.1, Fourier serisi)
+# M0: analytical solution (Incropera Sec. 5.5.1, Fourier series)
 #   theta(xi, Fo) = sum C_n cos(lam_n xi) exp(-lam_n^2 Fo)
 #   lam_n = (2n+1) pi / 2 ,  C_n = 4 (-1)^n / ((2n+1) pi)
 # ---------------------------------------------------------------
@@ -22,15 +22,15 @@ def theta_center_series(Fo, n_terms=200):
 def theta_avg_series(Fo, n_terms=200):
     n = np.arange(n_terms)
     lam = (2*n + 1) * np.pi / 2
-    D = 8 / ((2*n + 1)**2 * np.pi**2)          # ortalama için katsayı
+    D = 8 / ((2*n + 1)**2 * np.pi**2)          # coefficient for the mean
     return np.sum(D * np.exp(-lam**2 * Fo))
 
 def fo_where(theta_fun, theta_target):
-    """theta(Fo) = theta_target olan Fo'yu ikiye bölme (bisection) ile bul."""
+    """Find Fo where theta(Fo) = theta_target by bisection."""
     lo, hi = 1e-6, 10.0
     for _ in range(200):
         mid = 0.5 * (lo + hi)
-        if theta_fun(mid) > theta_target:   # henüz yeterince soğumadı
+        if theta_fun(mid) > theta_target:   # not cool enough yet
             lo = mid
         else:
             hi = mid
@@ -42,22 +42,22 @@ def t_eject_M0(H, alpha, T_melt, T_w, T_eject, criterion="center"):
     return fo_where(f, theta_e) * H**2 / alpha
 
 def t_eject_M0_oneterm(H, alpha, T_melt, T_w, T_eject, criterion="center"):
-    """Klasik formül (tek terim), s = 2H. Mercado-Colmenero 2018 Eq. 17 = 'center'."""
+    """Classical one-term formula, s = 2H. Mercado-Colmenero 2018 Eq. 17 = 'center'."""
     s = 2 * H
     coef = 4/np.pi if criterion == "center" else 8/np.pi**2
     return s**2 / (np.pi**2 * alpha) * np.log(coef * (T_melt - T_w) / (T_eject - T_w))
 
 # ---------------------------------------------------------------
-# M1: Açık sonlu fark, sabit özellik, duvar (A): T_N = T_w
-#   iç düğüm:   T_i^{n+1} = T_i + Fo_d (T_{i+1} - 2T_i + T_{i-1})
-#   simetri:    T_0^{n+1} = T_0 + 2 Fo_d (T_1 - T_0)      (yarım hacim)
+# M1: explicit finite differences, constant properties, wall (A): T_N = T_w
+#   interior:   T_i^{n+1} = T_i + Fo_d (T_{i+1} - 2T_i + T_{i-1})
+#   symmetry:   T_0^{n+1} = T_0 + 2 Fo_d (T_1 - T_0)      (half cell)
 # ---------------------------------------------------------------
 def solve_M1(H, alpha, T_melt, T_w, T_eject, N=50, Fo_d=0.45):
     dx = H / N
     dt = Fo_d * dx**2 / alpha
-    T = np.full(N + 1, T_melt)       # başlangıç koşulu
-    T[-1] = T_w                      # duvar (A)
-    w = np.ones(N + 1); w[0] = w[-1] = 0.5   # ortalama için trapez ağırlıkları
+    T = np.full(N + 1, T_melt)       # initial condition
+    T[-1] = T_w                      # wall (A)
+    w = np.ones(N + 1); w[0] = w[-1] = 0.5   # trapezoid weights for the mean
 
     def Tavg(T): return np.sum(w * T) * dx / H
 
@@ -71,7 +71,7 @@ def solve_M1(H, alpha, T_melt, T_w, T_eject, N=50, Fo_d=0.45):
         Tn[-1]   = T_w
         T = Tn; t += dt
         Tc, Ta = T[0], Tavg(T)
-        # iki adım arasında lineer interpolasyon ile t_eject
+        # t_eject by linear interpolation between two steps
         if t_c is None and Tc <= T_eject:
             t_c = t - dt + dt * (Tc_old - T_eject) / (Tc_old - Tc)
         if t_a is None and Ta <= T_eject:
@@ -83,19 +83,19 @@ def solve_M1(H, alpha, T_melt, T_w, T_eject, N=50, Fo_d=0.45):
 # Test T1
 # ---------------------------------------------------------------
 if __name__ == "__main__":
-    H = 1.0e-3   # yarı kalınlık [m] -> s = 2 mm
-    mats = {     # malzeme_verileri.md, M1 sabitleri
+    H = 1.0e-3   # half thickness [m] -> s = 2 mm
+    mats = {     # M1 constants, see docs/material_data.md
         "iPP": dict(rho=830,  cp=2448, k=0.1908, Tm=230, Tw=40, Te=90),
         "PC":  dict(rho=1130, cp=1785, k=0.2186, Tm=300, Tw=90, Te=130),
     }
-    print(f"{'':4s} {'kriter':7s} {'M0 seri [s]':>12s} {'M0 1-terim [s]':>15s} {'M1 FDM [s]':>11s} {'fark M1-M0':>11s}")
+    print(f"{'':4s} {'criterion':7s} {'M0 seri [s]':>12s} {'M0 1-terim [s]':>15s} {'M1 FDM [s]':>11s} {'M1-M0':>11s}")
     for name, m in mats.items():
         alpha = m["k"] / (m["rho"] * m["cp"])
         Tm, Tw, Te = m["Tm"] + C2K, m["Tw"] + C2K, m["Te"] + C2K
         tc_fd, ta_fd, dt = solve_M1(H, alpha, Tm, Tw, Te)
-        for crit, t_fd in (("merkez", tc_fd), ("ort", ta_fd)):
-            key = "center" if crit == "merkez" else "avg"
+        for crit, t_fd in (("centre", tc_fd), ("mean", ta_fd)):
+            key = "center" if crit == "centre" else "avg"
             t0 = t_eject_M0(H, alpha, Tm, Tw, Te, key)
             t1 = t_eject_M0_oneterm(H, alpha, Tm, Tw, Te, key)
-            print(f"{name:4s} {crit:7s} {t0:12.3f} {t1:15.3f} {t_fd:11.3f} {100*(t_fd-t0)/t0:10.3f}%")
+            print(f"{name:4s} {crit:9s} {t0:12.3f} {t1:15.3f} {t_fd:11.3f} {100*(t_fd-t0)/t0:10.3f}%")
         print(f"     alpha = {alpha:.3e} m2/s, dt = {dt:.2e} s, N = 50")

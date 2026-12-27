@@ -1,4 +1,4 @@
-malzeme,T_melt_C,T_w_C,t_eject_s
+material,T_melt_C,T_w_C,t_eject_s
 iPP,200,20,6.341
 iPP,210,20,6.592
 iPP,220,20,6.835

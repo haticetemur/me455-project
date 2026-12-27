@@ -1,0 +1,24 @@
+T1b: enthalpy code, M1, N=50
+  iPP: enthalpy FDM 6.8038 s, M0 6.8051 s, difference -0.019%
+  PC: enthalpy FDM 7.1004 s, M0 7.1017 s, difference -0.018%
+
+T4: energy balance (relative error = (E0 - E - Q)/E0), N=50
+  iPP M1: +4.56e-16
+  iPP M2: +2.83e-15
+  iPP M3: +3.07e-15
+  PC M1: +1.26e-15
+  PC M2: +5.02e-16
+
+T5: cp_eff (temperature form) vs enthalpy, iPP M3: energy error at t = 15 s and t_eject
+  N= 25: t_centre enthalpy 8.496 s | cp_eff 8.499 s | energy error: enthalpy +1.6e-15, cp_eff -5.35e-04 (0.4 % of the latent heat)
+  N= 50: t_centre enthalpy 8.494 s | cp_eff 8.495 s | energy error: enthalpy +7.7e-15, cp_eff -2.32e-04 (0.2 % of the latent heat)
+  N=100: t_centre enthalpy 8.494 s | cp_eff 8.494 s | energy error: enthalpy +9.1e-15, cp_eff -1.08e-04 (0.1 % of the latent heat)
+
+T2b: M3 iPP grid convergence (enthalpy)
+  N=  25: t_centre = 8.49624 s, t_mean = 5.94775 s, steps = 1647
+  N=  50: t_centre = 8.49442 s, t_mean = 5.94890 s, steps = 6584
+  N= 100: t_centre = 8.49385 s, t_mean = 5.94907 s, steps = 26332
+  N= 200: t_centre = 8.49368 s, t_mean = 5.94908 s, steps = 105326
+  N= 400: t_centre = 8.49362 s, t_mean = 5.94908 s, steps = 421301
+  successive differences: 1.81e-03 5.71e-04 1.75e-04 5.20e-05
+  observed order: 1.67 1.71 1.75

@@ -4,8 +4,8 @@
 
 | | |
 |---|---|
-| Group number | **[GROUP NUMBER]** |
-| Group members | **[FULL NAME 1], [FULL NAME 2], [FULL NAME 3]** |
+| Group number | **3** |
+| Group members | **Furkan Otaklı, Hatice Temur** |
 
 A transient heat-conduction model of a thermoplastic part cooling inside an injection mold. It computes the temperature field, the ejection time and the cooling rates, and studies how wall thickness, melt temperature, mold temperature, thermal properties and mold–part contact resistance change the cooling time. A semi-crystalline polymer (**isotactic polypropylene, iPP**, with crystallization latent heat) is compared with an amorphous polymer (**polycarbonate, PC**). A 2D extension shows the effect of a rib (T-junction).
 
@@ -111,7 +111,7 @@ Conservative finite-volume/finite-difference discretization, harmonic-mean condu
 - Sensitivity: thickness *t ∝ s²* (2 → 1.5 mm: −44 %); contact resistance h_c = 1000 W/m²K: +44 %; *k* ±10 %: ∓10 %; *T_w* −10 °C: −9 %; *T_melt* −15 °C: −4 to −5 %.
 - Optimization within process windows: cycle time −18 % (iPP), −10 % (PC); with a 1.5 mm wall −41 % / −36 %.
 - 2D rib: rib/wall ratio 0.6 → +15 % (iPP), +14 % (PC); ratio 1.0 → +50 % / +46 %; the junction is the hot spot.
-- Qualitative implications (skin–core morphology, residual stress, shrinkage, warpage) are discussed separately in `docs/faz8_niteliksel_yorum.md`, labelled [S] computed vs [Y] interpretation.
+- Qualitative implications (skin–core morphology, residual stress, shrinkage, warpage) are discussed in `docs/discussion.md`, where calculated results and literature interpretation are kept apart.
 
 ---
 
@@ -136,7 +136,8 @@ code/
 data/materials.json     editable material property data (iPP, PC)
 results/                CSV outputs (baseline, sweeps, optimization grid, 2D rib)
 figures/                all figures (PNG, 300 dpi)
-docs/                   project summary, material data notes, qualitative discussion, source-check list (Turkish)
+docs/material_data.md   material data and constant values for M0/M1
+docs/discussion.md      what the results mean for part quality
 ```
 
 Run any study from the repository root, e.g. `python code/step5_baseline.py`; outputs are written to `results/` and `figures/`.

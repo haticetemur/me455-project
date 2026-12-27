@@ -1,0 +1,16 @@
+
+iPP: t_other (assumed) = 3.64 s
+  Base                                   Tm=230 Tw=40 s=2.0mm A: t_cool=8.49 s (+0.0%), t_cycle=12.13 s (+0.0%)
+  Best process (min $T_{melt}$, min $T_w$) Tm=200 Tw=20 s=2.0mm A: t_cool=6.34 s (-25.4%), t_cycle=9.98 s (-17.7%)
+  + design: s = 1.5 mm                   Tm=200 Tw=20 s=1.5mm A: t_cool=3.57 s (-58.0%), t_cycle=7.21 s (-40.6%)
+  Base, realistic contact ($h_c$=1000)   Tm=230 Tw=40 s=2.0mm B: t_cool=12.25 s (+44.3%), t_cycle=15.90 s (+31.0%)
+  minimum on the grid: T_w=20, T_melt=200 -> 6.34 s
+  across the window: T_melt effect 7.67..9.68 s, T_w effect 7.07..10.90 s
+
+PC: t_other (assumed) = 3.05 s
+  Base                                   Tm=300 Tw=90 s=2.0mm A: t_cool=7.13 s (+0.0%), t_cycle=10.18 s (+0.0%)
+  Best process (min $T_{melt}$, min $T_w$) Tm=280 Tw=80 s=2.0mm A: t_cool=6.09 s (-14.5%), t_cycle=9.15 s (-10.2%)
+  + design: s = 1.5 mm                   Tm=280 Tw=80 s=1.5mm A: t_cool=3.43 s (-51.9%), t_cycle=6.48 s (-36.3%)
+  Base, realistic contact ($h_c$=1000)   Tm=300 Tw=90 s=2.0mm B: t_cool=10.25 s (+43.9%), t_cycle=13.31 s (+30.7%)
+  minimum on the grid: T_w=80, T_melt=280 -> 6.09 s
+  across the window: T_melt effect 6.71..7.51 s, T_w effect 6.49..11.43 s

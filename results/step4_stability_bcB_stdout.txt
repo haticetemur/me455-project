@@ -1,0 +1,18 @@
+T6: stability (M1 iPP, N = 20, t = 2 s)
+  Fo_d = 0.45: T form 167 steps, max|T| = 191 °C -> stable | enthalpy form: stable
+  Fo_d = 0.55: T form 55 steps, max|T| = 1.03e+04 °C -> unstable | enthalpy form: left the table, stopped (step 24)
+
+T7a: (B) -> (A) as h_c grows (M1 iPP, N = 50)
+  (A) isothermal wall  : t_centre = 6.8038 s
+  (B) h_c =    1e+03, Bi =      5.2: t_centre = 9.4358 s (+38.68%)
+  (B) h_c =    1e+04, Bi =     52.4: t_centre = 7.0647 s (+3.84%)
+  (B) h_c =    1e+05, Bi =    524.1: t_centre = 6.8311 s (+0.40%)
+  (B) h_c =    1e+06, Bi =   5241.4: t_centre = 6.8078 s (+0.06%)
+
+T7b: Bi = 5.0 (h_c = 954 W/m2K)
+  zeta_1 (root of zeta tan zeta = Bi) = 1.3138   [Incropera Table 5.1: 1.3138]
+  N =  50: FDM t_centre = 9.5640 s, analytical = 9.5652 s, difference = -0.013%, energy error = +0.0e+00
+  N = 100: FDM t_centre = 9.5649 s, analytical = 9.5652 s, difference = -0.003%, energy error = +1.8e-15
+  ratio to (A): 1.406  (estimate (pi/2 / zeta_1)^2 = 1.429)
+
+Figure: figures/T6_stability.png

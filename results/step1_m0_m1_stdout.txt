@@ -1,0 +1,7 @@
+     criterion  M0 seri [s]  M0 1-terim [s]  M1 FDM [s]       M1-M0
+iPP  centre           6.804           6.804       6.803     -0.019%
+iPP  mean             4.855           4.855       4.854     -0.029%
+     alpha = 9.391e-08 m2/s, dt = 1.92e-03 s, N = 50
+PC   centre           7.104           7.104       7.103     -0.018%
+PC   mean             5.416           5.416       5.414     -0.025%
+     alpha = 1.084e-07 m2/s, dt = 1.66e-03 s, N = 50

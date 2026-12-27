@@ -1,0 +1,4 @@
+iPP: d=100 um  2D t_eject=8.534 s  1D=8.494 s  difference=+0.47%  energy error=-2.1e-16  (0.1 s)
+iPP: d=50 um  2D t_eject=8.505 s  1D=8.494 s  difference=+0.13%  energy error=-6.2e-16  (0.6 s)
+PC: d=100 um  2D t_eject=7.124 s  1D=7.128 s  difference=-0.06%  energy error=+5.8e-16  (0.1 s)
+PC: d=50 um  2D t_eject=7.127 s  1D=7.128 s  difference=-0.01%  energy error=+9.7e-16  (0.4 s)

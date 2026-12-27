@@ -1,0 +1,14 @@
+Grid convergence (iPP M3, b = 2 mm):
+  d = 100.0 um: t_eject = 12.810 s, hot spot (x,y) = (0.05, 1.35) mm, energy error +3e-16 [1 s]
+  d =  50.0 um: t_eject = 12.730 s, hot spot (x,y) = (0.03, 1.38) mm, energy error -1e-15 [13 s]
+  d =  25.0 um: t_eject = 12.702 s, hot spot (x,y) = (0.01, 1.39) mm, energy error -1e-15 [274 s]
+{'material': 'iPP', 'rib_thickness_mm': 0.0, 'ratio_b_s': 0.0, 't_eject_s': np.float64(8.505), 'vs_plate_pct': np.float64(0.0), 'hot_spot_x_mm': np.float64(0.02), 'hot_spot_y_mm': np.float64(0.98)}
+{'material': 'iPP', 'rib_thickness_mm': 1.0, 'ratio_b_s': 0.5, 't_eject_s': np.float64(9.361), 'vs_plate_pct': np.float64(10.1), 'hot_spot_x_mm': np.float64(0.02), 'hot_spot_y_mm': np.float64(1.08)}
+{'material': 'iPP', 'rib_thickness_mm': 1.2, 'ratio_b_s': 0.6, 't_eject_s': np.float64(9.794), 'vs_plate_pct': np.float64(15.2), 'hot_spot_x_mm': np.float64(0.02), 'hot_spot_y_mm': np.float64(1.08)}
+{'material': 'iPP', 'rib_thickness_mm': 1.6, 'ratio_b_s': 0.8, 't_eject_s': np.float64(11.014), 'vs_plate_pct': np.float64(29.5), 'hot_spot_x_mm': np.float64(0.02), 'hot_spot_y_mm': np.float64(1.22)}
+{'material': 'iPP', 'rib_thickness_mm': 2.0, 'ratio_b_s': 1.0, 't_eject_s': np.float64(12.73), 'vs_plate_pct': np.float64(49.7), 'hot_spot_x_mm': np.float64(0.02), 'hot_spot_y_mm': np.float64(1.38)}
+{'material': 'PC', 'rib_thickness_mm': 0.0, 'ratio_b_s': 0.0, 't_eject_s': np.float64(7.127), 'vs_plate_pct': np.float64(0.0), 'hot_spot_x_mm': np.float64(0.02), 'hot_spot_y_mm': np.float64(0.98)}
+{'material': 'PC', 'rib_thickness_mm': 1.0, 'ratio_b_s': 0.5, 't_eject_s': np.float64(7.77), 'vs_plate_pct': np.float64(9.0), 'hot_spot_x_mm': np.float64(0.02), 'hot_spot_y_mm': np.float64(1.08)}
+{'material': 'PC', 'rib_thickness_mm': 1.2, 'ratio_b_s': 0.6, 't_eject_s': np.float64(8.095), 'vs_plate_pct': np.float64(13.6), 'hot_spot_x_mm': np.float64(0.02), 'hot_spot_y_mm': np.float64(1.13)}
+{'material': 'PC', 'rib_thickness_mm': 1.6, 'ratio_b_s': 0.8, 't_eject_s': np.float64(9.034), 'vs_plate_pct': np.float64(26.7), 'hot_spot_x_mm': np.float64(0.02), 'hot_spot_y_mm': np.float64(1.22)}
+{'material': 'PC', 'rib_thickness_mm': 2.0, 'ratio_b_s': 1.0, 't_eject_s': np.float64(10.403), 'vs_plate_pct': np.float64(46.0), 'hot_spot_x_mm': np.float64(0.02), 'hot_spot_y_mm': np.float64(1.38)}

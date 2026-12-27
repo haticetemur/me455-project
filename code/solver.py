@@ -1,7 +1,7 @@
 """
-Açık (explicit) entalpi yöntemi, korunumlu sonlu fark (Faz 3).
+Explicit enthalpy method, conservative finite differences.
   rho dh/dt = d/dx( k dT/dx ),  T = T(h)
-Duvar: bc="A" -> T_N = T_w ;  bc="B" -> temas direnci h_c
+Wall: bc="A" -> T_N = T_w ;  bc="B" -> contact resistance h_c
 """
 import numpy as np
 
@@ -20,10 +20,10 @@ def solve(mat, H=1.0e-3, N=50, Fo_d=0.45, bc="A", h_c=1000.0,
     if bc == "A":
         T[-1] = mat.T_w
     h = mat.h_of_T(T)
-    wgt = np.ones(N + 1); wgt[0] = wgt[-1] = 0.5          # yarım hacimler
+    wgt = np.ones(N + 1); wgt[0] = wgt[-1] = 0.5          # half cells
 
-    E0 = rho * np.sum(wgt * h) * dx                         # başlangıç enerjisi [J/m2]
-    Q_out = 0.0                                             # duvardan çıkan toplam ısı [J/m2]
+    E0 = rho * np.sum(wgt * h) * dx                         # initial energy [J/m2]
+    Q_out = 0.0                                             # total heat through the wall [J/m2]
     t, n = 0.0, 0
     res = dict(dt=dt, dx=dx, t_center=None, t_avg=None, saved={})
     save_times = sorted(save_times)
@@ -31,29 +31,29 @@ def solve(mat, H=1.0e-3, N=50, Fo_d=0.45, bc="A", h_c=1000.0,
     Tc_old, Ta_old = T[0], Tavg(T)
 
     while True:
-        kf = harmonic(mat.k(T[:-1]), mat.k(T[1:]))         # arayüz iletkenlikleri k_{i+1/2}
-        F = kf * (T[1:] - T[:-1]) / dx                      # arayüz akıları (+x yönüne değil, i+1 -> i)
+        kf = harmonic(mat.k(T[:-1]), mat.k(T[1:]))         # face conductivities k_{i+1/2}
+        F = kf * (T[1:] - T[:-1]) / dx                      # face fluxes (from i+1 to i)
         div = np.zeros(N + 1)
-        div[1:-1] = (F[1:] - F[:-1]) / dx                   # iç düğümler
-        div[0] = 2 * F[0] / dx                              # simetri (yarım hacim)
+        div[1:-1] = (F[1:] - F[:-1]) / dx                   # interior nodes
+        div[0] = 2 * F[0] / dx                              # symmetry (half cell)
         if bc == "A":
-            q_wall = -F[-1]                                 # N-1 -> N geçen akı = duvardan çıkan
+            q_wall = -F[-1]                                 # flux from N-1 to N = heat leaving through the wall
         else:
             q_wall = h_c * (T[-1] - mat.T_w)
-            div[-1] = 2 * (-F[-1] - q_wall) / dx            # yarım hacim, temas direnci
+            div[-1] = 2 * (-F[-1] - q_wall) / dx            # half cell, contact resistance
 
         if method == "enthalpy":
             h = h + dt / rho * div
             if bc == "A":
                 h[-1] = mat.h_of_T(mat.T_w)
             if h.min() < mat.h_tab[0] or h.max() > mat.h_tab[-1]:
-                # tablo dışı: np.interp sessizce sınırda keser ve kararsızlığı GİZLER
+                # outside the table: np.interp would clip silently and HIDE an instability
                 res["blew_up_at_step"] = n + 1
                 res["out_of_table"] = True
                 T = mat.T_of_h(h)
                 break
             T = mat.T_of_h(h)
-        else:   # "cpeff": T formunda, cp_eff eski sıcaklıkta (T5 karşılaştırması için)
+        else:   # "cpeff": temperature form, cp_eff at the old temperature (for test T5)
             T = T + dt / (rho * mat.cp_eff(T)) * div
             if bc == "A":
                 T[-1] = mat.T_w
